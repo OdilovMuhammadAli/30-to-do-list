@@ -1,0 +1,48 @@
+const elInputBox = document.getElementById("input-box");
+const elListContainer = document.getElementById("list-container");
+function addTask() {
+  if (elInputBox.value === "") {
+    alert("yozish kere");
+  } else {
+    let li = document.createElement("li");
+    li.innerHTML = elInputBox.value;
+    elListContainer.appendChild(li);
+
+    let editBtn = document.createElement("button");
+    editBtn.innerHTML = "🏜️🗾";
+    editBtn.className = "edit-btn";
+    li.appendChild(editBtn);
+
+    let span = document.createElement("span");
+    span.innerHTML = "\u00d7";
+    li.appendChild(span);
+  }
+  elInputBox.value = "";
+  saveData();
+}
+
+elListContainer.addEventListener("click", function (e) {
+  if (e.target.tagName === "LI") {
+    e.target.classList.toggle("cheked");
+    saveData();
+  } else if (e.target.tagName === "SPAN") {
+    e.target.parentElement.remove();
+    saveData();
+  }
+  if (e.target.classList.contains("edit-btn")) {
+    let li = e.target.parentElement;
+    let newText = prompt("Edit task:", li.firstChild.textContent);
+
+    if (newText) {
+      li.firstChild.textContent = newText;
+      saveData();
+    }
+  }
+  false;
+});
+function saveData() {
+  localStorage.setItem("data", elListContainer.innerHTML);
+}
+function saveData() {
+  elListContainer.innerHTML = localStorage.getItem("data");
+}
